@@ -1,0 +1,25 @@
+<div th:fragment="contenu">
+
+    <table class="table table-striped">
+        <thead class="table-secondary">
+        <tr>
+            <th>Unité</th>
+            <th>Immeuble</th>
+            <th>Période</th>
+            <th>Montant mensuel</th>
+            <th>Paiements</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${contrats}">
+            <td th:text="${c.uniteLocation != null ? c.uniteLocation.numero : 'N/A'}">A1</td>
+            <td th:text="${c.uniteLocation != null && c.uniteLocation.immeuble != null ? c.uniteLocation.immeuble.nom : 'Immeuble inconnu'}">Résidence</td>
+            <td th:text="${(c.dateDebut != null ? #temporals.format(c.dateDebut, 'yyyy-MM-dd') : 'N/A') + ' → ' + (c.dateFin != null ? #temporals.format(c.dateFin, 'yyyy-MM-dd') : 'N/A')}">2025-01-01 → 2025-06-01</td>
+            <td th:text="${c.montant != null ? #numbers.formatDecimal(c.montant, 1, 2, 'COMMA') + ' FCFA' : 'N/A'}"></td>
+            <td>
+                <a th:href="@{'/paiements/contrat/' + ${c.id}}" class="btn btn-sm btn-primary">Voir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+<!--    <title th:text="${uniteLocation.id != null ? 'Ajouter une unité de location' : 'Modifier l\'unité'}">Formulaire</title>-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .form-card {
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div class="form-card">
+  <h2 th:text="${uniteLocation.id != null ? 'Modifier une Unite' : 'Ajouter une Unite'}"></h2>
+    <form th:action="@{/unites/enregistrer}" th:object="${uniteLocation}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="mb-3">
+            <label for="numero" class="form-label">Numéro</label>
+            <input type="text" th:field="*{numero}" id="numero" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="nombrePieces" class="form-label">Nombre de pièces</label>
+            <input type="number" th:field="*{nombrePieces}" id="nombrePieces" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="surface" class="form-label">Surface (m²)</label>
+            <input type="number" step="0.01" th:field="*{surface}" id="surface" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="loyer" class="form-label">Loyer (FCFA)</label>
+            <input type="number" step="0.01" th:field="*{loyer}" id="loyer" class="form-control" required />
+        </div>
+
+<!--        <div class="mb-3">-->
+<!--            <label for="statut" class="form-label">Statut</label>-->
+<!--            <select th:field="*{statut}" id="statut" class="form-select" required>-->
+<!--                <option value="" disabled>&#45;&#45; Sélectionner le statut &#45;&#45;</option>-->
+<!--                <option th:value="DISPONIBLE">Disponible</option>-->
+<!--                <option th:value="OCCUPE">Occupé</option>-->
+<!--            </select>-->
+<!--        </div>-->
+
+<!--        <div class="mb-3">-->
+<!--            <label for="proprietaire" class="form-label">Propriétaire</label>-->
+<!--            <select th:field="*{proprietaire.id}" id="proprietaire" class="form-select" required>-->
+<!--                <option value="" disabled>&#45;&#45; Sélectionner un propriétaire &#45;&#45;</option>-->
+<!--                <option th:each="user : ${proprietaires}"-->
+<!--                        th:value="${user.id}"-->
+<!--                        th:text="${user.nom + ' ' + user.prenom}"></option>-->
+<!--            </select>-->
+<!--        </div>-->
+
+        <div class="mb-3">
+            <label for="immeuble" class="form-label">Immeuble</label>
+            <select th:field="*{immeuble.id}" id="immeuble" class="form-select" required>
+                <option value="" disabled>-- Sélectionner un immeuble --</option>
+                <option th:each="imm : ${immeubles}"
+                        th:value="${imm.id}"
+                        th:text="${imm.nom}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-outline-success">Enregistrer</button>
+        <a th:href="@{/unites}" class="btn btn-outline-secondary mt-2">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<div th:fragment="contenu" xmlns:sec="http://www.w3.org/1999/xhtml">
+    <!-- Barre de recherche -->
+    <form class="row mb-4" th:action="@{/unites/rechercher}" method="get">
+        <div class="col-md-9">
+            <input type="text" name="motCle" placeholder="Rechercher par numéro..." th:value="${motCle}" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-outline-primary w-100">Rechercher</button>
+        </div>
+    </form>
+
+
+    <a href="/unites/new" class="btn btn-outline-success mb-3 float-end" sec:authorize="!hasRole('ADMIN')">Ajouter</a>
+
+    <!-- Tableau -->
+    <table class="table table-striped">
+        <thead class="table-secondary">
+        <tr>
+            <th>ID</th>
+            <th>Numéro</th>
+            <th>Pièces</th>
+            <th>Surface</th>
+            <th>Loyer</th>
+            <th>Statut</th>
+            <th>Adresse</th>
+
+            <!--            <th>Propriétaire</th>-->
+            <th>Immeuble</th>
+            <th sec:authorize="!hasRole('ADMIN')">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="unite : ${unites}">
+            <td th:text="${unite.id}"></td>
+            <td th:text="${unite.numero}"></td>
+            <td th:text="${unite.nombrePieces}"></td>
+            <td th:text="${unite.surface }"></td>
+            <td th:text="${unite.loyer + ' FCFA'}"></td>
+            <td th:text="${unite.statut}"></td>
+            <td th:text="${unite.immeuble != null ? unite.immeuble.adresse : 'Non attribuée'}"></td>
+            <!--/* th:text="${unite.proprietaire.nom + ' ' + unite.proprietaire.prenom}" */-->
+            <td th:text="${unite.immeuble != null ? unite.immeuble.nom : 'Non attribué'}"></td>
+            <td>
+                <a th:href="@{'/unites/' + ${unite.id} + '/edit'}" class="btn btn-outline-info btn-sm" sec:authorize="!hasRole('ADMIN')">Modifier</a>
+                <a th:href="@{'/unites/delete/' + ${unite.id}}" class="btn btn-outline-danger btn-sm" sec:authorize="!hasRole('ADMIN')">Supprimer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            <!-- Précédent -->
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link"
+                   th:if="${motCle != null and motCle != ''}"
+                   th:href="@{/unites/rechercher(motCle=${motCle}, page=${currentPage - 1})}">Précédent</a>
+                <a class="page-link"
+                   th:if="${motCle == null or motCle == ''}"
+                   th:href="@{/unites(page=${currentPage - 1})}">Précédent</a>
+            </li>
+
+            <!-- Pages -->
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, pageUnites.totalPages - 1)}"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a class="page-link"
+                   th:if="${motCle != null and motCle != ''}"
+                   th:href="@{/unites/rechercher(motCle=${motCle}, page=${i})}"
+                   th:text="${i + 1}"></a>
+                <a class="page-link"
+                   th:if="${motCle == null or motCle == ''}"
+                   th:href="@{/unites(page=${i})}"
+                   th:text="${i + 1}"></a>
+            </li>
+
+            <!-- Suivant -->
+            <li class="page-item" th:classappend="${currentPage == pageUnites.totalPages - 1} ? 'disabled'">
+                <a class="page-link"
+                   th:if="${motCle != null and motCle != ''}"
+                   th:href="@{/unites/rechercher(motCle=${motCle}, page=${currentPage + 1})}">Suivant</a>
+                <a class="page-link"
+                   th:if="${motCle == null or motCle == ''}"
+                   th:href="@{/unites(page=${currentPage + 1})}">Suivant</a>
+            </li>
+
+        </ul>
+    </nav>
+</div>

@@ -1,0 +1,57 @@
+<div th:fragment="contenu">
+    <h2 class="text-center mb-4">📊 Tableau de bord</h2>
+
+    <div class="row g-4 mb-5">
+        <!-- Statistiques générales -->
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Total immeubles</h5>
+                <span th:text="${totalImmeubles}">0</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Total unités</h5>
+                <span th:text="${totalUnites}">0</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Unités disponibles</h5>
+                <span th:text="${unitesDisponibles}">0</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Unités occupées</h5>
+                <span th:text="${unitesOccupees}">0</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Contrats actifs</h5>
+                <span th:text="${contratsActifs}">0</span>
+            </div>
+        </div>
+
+        <!-- Statistiques financières -->
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Revenus totaux</h5>
+                <span th:text="${#numbers.formatDecimal(totalRevenue, 1, 'WHITESPACE', 1, 'POINT')}">0.0</span> FCFA
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card">
+                <h5>Loyers impayés</h5>
+                <span th:text="${unpaidRentsCount}">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="/immeubles" class="btn btn-outline-primary mx-2">🔹 Immeubles</a>
+        <a href="/unites" class="btn btn-outline-success mx-2">🔸 Unités</a>
+        <a href="/contrats" class="btn btn-outline-dark mx-2">📄 Contrats</a>
+    </div>
+</div>

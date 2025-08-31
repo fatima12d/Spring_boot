@@ -1,0 +1,51 @@
+<div th:fragment="contenu">
+
+    <div class="card mb-3">
+        <div class="card-header">
+            Informations sur le contrat
+        </div>
+        <div class="card-body">
+            <p><strong>Contrat ID:</strong> <span th:text="${contrat.id}"></span></p>
+            <p><strong>Locataire:</strong> <span th:text="${contrat.locataire.prenom + ' ' + contrat.locataire.nom}"></span></p>
+            <p><strong>Immeuble:</strong> <span th:text="${contrat.uniteLocation.immeuble.nom}"></span>, <strong>Unité:</strong> <span th:text="${contrat.uniteLocation.numero}"></span></p>
+        </div>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Date d'échéance</th>
+            <th>Date de versement</th>
+            <th>Montant</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${paiements}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.dateEcheance != null ? #temporals.format(p.dateEcheance, 'dd/MM/yyyy') : 'N/A'}"></td>
+            <td th:text="${p.dateVersement != null ? #temporals.format(p.dateVersement, 'dd/MM/yyyy') : 'N/A'}"></td>
+            <td th:text="${#numbers.formatDecimal(p.montant, 1, 2, 'COMMA') + ' FCFA'}"></td>
+            <td>
+                <span th:switch="${p.statut.name()}">
+                    <span th:case="'PAYE'" class="badge bg-success">Payé</span>
+                    <span th:case="'EN_ATTENTE'" class="badge bg-warning text-dark">En attente</span>
+                    <span th:case="'EN_RETARD'" class="badge bg-danger">En retard</span>
+                </span>
+            </td>
+            <td>
+                <a th:if="${p.statut.name() == 'PAYE'}" th:href="@{/paiements/{paiementId}/recu(paiementId=${p.id})}" class="btn btn-sm btn-info">
+                    <i class="fas fa-download me-1"></i>Reçu
+                </a>
+                <form th:if="${p.statut.name() == 'EN_ATTENTE' and #authorization.expression('hasAnyRole(''ADMIN'', ''PROPRIETAIRE'')')}" th:action="@{/paiements/{paiementId}/regler(paiementId=${p.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-success">
+                        <i class="fas fa-check me-1"></i>Marquer Payé
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

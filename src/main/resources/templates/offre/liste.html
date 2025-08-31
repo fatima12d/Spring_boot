@@ -1,0 +1,57 @@
+<div th:fragment="contenu">
+  <form method="get" th:action="@{/offres}" class="row g-3 mb-3 align-items-end">
+    <div class="col-md-10">
+      <label for="keyword" class="form-label">Recherche</label>
+      <input class="form-control" type="text" id="keyword" name="keyword" th:value="${keyword}" placeholder="Entrez un mot-clé (adresse, nom, pièces...)">
+    </div>
+    <div class="col-md-2 d-grid align-self-end">
+      <button type="submit" class="btn btn-outline-primary">Rechercher</button>
+    </div>
+  </form>
+  <div class="row" th:if="${page} != null">
+    <div class="col-12">
+      <table class="table table-striped">
+        <thead class="table-secondary"><tr><th>Immeuble</th><th>Adresse</th><th>Numéro</th><th>Pièces</th><th>Surface</th><th>Loyer</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="u : ${page.content}">
+          <td th:text="${u.immeuble.nom}">Immeuble</td>
+          <td th:text="${u.immeuble.adresse}">Adresse</td>
+          <td th:text="${u.numero}">A1</td>
+          <td th:text="${u.nombrePieces}">3</td>
+          <td th:text="${u.surface}">80</td>
+          <td th:text="${u.loyer}">300000</td>
+          <td>
+            <a th:href="@{'/contrats/new?uniteId=' + ${u.id}}" class="btn btn-sm btn-outline-success" sec:authorize="!hasRole('PROPRIETAIRE')">Demander</a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <nav aria-label="Page navigation" th:if="${page.totalPages > 1}">
+        <ul class="pagination justify-content-center">
+
+            <!-- Lien "Précédent" -->
+            <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/offres(keyword=${keyword}, page=${page.number - 1})}">Précédent</a>
+            </li>
+
+            <!-- Numéros de page -->
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+                th:classappend="${i == page.number} ? 'active'">
+                <a class="page-link" th:href="@{/offres(keyword=${keyword}, page=${i})}" th:text="${i + 1}"></a>
+            </li>
+
+            <!-- Lien "Suivant" -->
+            <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/offres(keyword=${keyword}, page=${page.number + 1})}">Suivant</a>
+            </li>
+
+        </ul>
+    </nav>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

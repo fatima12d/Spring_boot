@@ -1,0 +1,50 @@
+<div th:fragment="contenu">
+
+    
+    <a href="/nouveau" class="btn btn-outline-success mb-3 float-end">Ajouter</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-secondary">
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${usersPage.content}">
+            <td th:text="${u.id}">Id</td>
+            <td th:text="${u.nom}">Nom</td>
+            <td th:text="${u.prenom}">Prénom</td>
+            <td th:text="${u.email}">Email</td>
+            <td th:text="${u.role}">Rôle</td>
+            <td>
+                <a th:href="@{'/users/' + ${u.id} + '/edit'}" class="btn btn-sm btn-outline-info">Modifier</a>
+                <a th:href="@{'/users/supprimer/' + ${u.id}}" onclick="return confirm('Supprimer ?')" class="btn btn-outline-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav th:if="${usersPage.totalPages > 1}" class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${usersPage.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/users(page=${currentPage - 1})}">Précédent</a>
+            </li>
+
+            <li th:each="i : ${#numbers.sequence(0, usersPage.totalPages - 1)}"
+                class="page-item"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a class="page-link" th:href="@{/users(page=${i})}" th:text="${i + 1}"></a>
+            </li>
+
+            <li class="page-item" th:classappend="${usersPage.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/users(page=${currentPage + 1})}">Suivant</a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
